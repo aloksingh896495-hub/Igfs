@@ -13,7 +13,7 @@ jobs:
           java-version: '17'
       - name: Unzip project
         run: |
-          if [ -f SAMARTH-github.zip ]; then rm -rf project && mkdir project && unzip -q SAMARTH-github.zip -d project; fi
+          if [ -f SAMARTH.zip ]; then rm -rf project && mkdir project && unzip -q SAMARTH-github.zip -d project; fi
           F=$(find . -name settings.gradle.kts | sort -r | grep -m1 -e '^./project' || find . -name settings.gradle.kts | head -1)
           test -n "$F" || { echo "Project files missing: upload SAMARTH-github.zip"; exit 1; }
           echo "DIR=$(dirname "$F")" >> "$GITHUB_ENV"
